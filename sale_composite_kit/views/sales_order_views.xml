@@ -1,18 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <odoo>
-    <!-- Mark component rows visually (muted) in tree -->
-    <record id="view_order_form_inherit_composite" model="ir.ui.view">
-        <field name="name">sale.order.form.composite</field>
+
+    <!-- Inherit the Sales order form and add our field -->
+    <record id="view_order_form_inherit_sale_custom_ext" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.sale_custom_ext</field>
         <field name="model">sale.order</field>
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='order_line']/tree" position="attributes">
-                <attribute name="decoration-muted">is_component == True</attribute>
-            </xpath>
-            <!-- Make is_component and parent_line_id visible (debug) or hidden as you prefer -->
-            <xpath expr="//field[@name='order_line']/tree/field[@name='product_uom_qty']" position="after">
-                <field name="is_component" invisible="1"/>
-                <field name="parent_line_id" invisible="1"/>
+            <!-- place our field somewhere nice; here inside the sheet after partner -->
+            <xpath expr="//sheet//group[.//field[@name='partner_id']]" position="after">
+                <group string="Custom">
+                    <field name="custom_note" placeholder="Type a short note visible to users"/>
+                </group>
             </xpath>
         </field>
     </record>
+
+    <!-- (Optional) show the computed line helper on the order lines tree and form -->
+    <record id="view_order_line_tree_inherit_sale_custom_ext" model="ir.ui.view">
+        <field name="name">sale.order.line.tree.inherit.sale_custom_ext</field>
+        <field name="model">sale.order.line</field>
+        <field name="inherit_id" ref="sale.view_order_line_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree/field[@name='price_subtotal']" position="after">
+                <field name="custom_line_info" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_order_line_form_inherit_sale_custom_ext" model="ir.ui.view">
+        <field name="name">sale.order.line.form.inherit.sale_custom_ext</field>
+        <field name="model">sale.order.line</field>
+        <field name="inherit_id" ref="sale.view_order_line_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group/group" position="inside">
+                <field name="custom_line_info" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
 </odoo>
