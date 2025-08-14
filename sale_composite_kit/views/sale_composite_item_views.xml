@@ -1,0 +1,39 @@
+<odoo>
+    <record id="action_composite_items" model="ir.actions.act_window">
+        <field name="name">Composite Items</field>
+        <field name="res_model">sale.composite.item</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p>Create composite items by grouping products</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_sales_composite_items" name="Composite Items" parent="sale.sale_order_menu" sequence="10"
+              action="action_composite_items"/>
+
+    <record id="view_sale_composite_item_tree" model="ir.ui.view">
+        <field name="name">sale.composite.item.list</field>
+        <field name="model">sale.composite.item</field>
+        <field name="arch" type="xml">
+            <list string="Composite Items">
+                <field name="name"/>
+                <field name="product_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sale_composite_item_form" model="ir.ui.view">
+        <field name="name">sale.composite.item.form</field>
+        <field name="model">sale.composite.item</field>
+        <field name="arch" type="xml">
+            <form string="Composite Item">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="product_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
